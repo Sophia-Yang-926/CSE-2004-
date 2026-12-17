@@ -183,9 +183,14 @@ function stage(next) {
   $('#source').textContent = ''
 }
 
+const speaker = document.createElement('h2')
+speaker.id = 'speaker'
+$('#line').before(speaker)
+
 function narrate(title,text,...actions) {
   body.dataset.speaker = title.toLowerCase()
-  $('#speaker').textContent = title
+  speaker.hidden = !title
+  speaker.textContent = title
   $('#line').textContent = text
   $('#echo').hidden = true
   $('#source').textContent = ''
@@ -694,9 +699,8 @@ async function inspect() {
     const png = await new Promise(resolve=>print.toBlob(resolve))
     if (!dialog.open || !frame.isConnected) return
     printURL = URL.createObjectURL(png)
-    link.download = 'Midnight-'+(endings[result]?result:'spring')+'.png'
     link.href = printURL
-    link.removeAttribute('aria-disabled')
+    link.download = 'Midnight-'+(endings[result]?result:'spring')+'.png'
   } catch {
     if (frame.isConnected) $('#saveStatus').textContent = 'This browser couldn’t save the tile. Try taking a screenshot.'
   }
@@ -705,8 +709,9 @@ async function inspect() {
 $('#proof').addEventListener('close',()=>{
   if (printURL) URL.revokeObjectURL(printURL)
   printURL = null
-  $('#saveTile').removeAttribute('href')
-  $('#saveTile').setAttribute('aria-disabled','true')
+  const link = $('#saveTile')
+  link.removeAttribute('download')
+  link.removeAttribute('href')
   $('#inspect').replaceChildren()
 })
 

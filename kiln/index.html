@@ -8,9 +8,9 @@
   <link rel="icon" href="art/petal.svg">
   <link rel="preload" href="art/pond-web.jpg" as="image">
   <link rel="stylesheet" href="studio.css">
-  <link rel="stylesheet" href="pond.css?v=dialogue1">
+  <link rel="stylesheet" href="pond.css?v=kiln2">
   <script src="studio.js" defer></script>
-  <script src="game.js?v=dialogue1" defer></script>
+  <script src="game.js?v=kiln2" defer></script>
 </head>
 <body data-phase="cover" data-bank="bridge">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden;pointer-events:none">
@@ -212,7 +212,8 @@
     </section>
     <section class="story" aria-label="Story and choices">
       <div class="lines" aria-live="polite" aria-atomic="true">
-        <h1 class="cover-title" aria-label="The Kiln After Midnight">
+        <h1 class="cover-title">
+          <span class="visually-hidden">The Kiln After Midnight</span>
           <svg viewBox="0 0 620 298" fill="currentColor" aria-hidden="true">
             <defs>
               <filter id="dryBrush" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
@@ -257,7 +258,6 @@
           </svg>
         </h1>
         <p class="artist">All paintings and ceramics are from Sophia Yang’s personal series.</p>
-        <h2 id="speaker"></h2>
         <p id="line" aria-live="polite"></p>
         <button id="advance" hidden>Click to reply</button>
       </div>
@@ -344,7 +344,7 @@
       </div>
       <div class="decide">
         <button class="close">Back to the pond</button>
-        <a id="saveTile" download aria-disabled="true">Save your tile</a>
+        <a id="saveTile">Save your tile</a>
       </div>
       <p id="saveStatus" role="status"></p>
     </div>
