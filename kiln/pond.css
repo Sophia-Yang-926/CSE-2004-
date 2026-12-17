@@ -346,7 +346,7 @@ body[data-phase=cover] .world::before {
 #petalTrail span.open { animation:loosePetal 1.85s ease-out both }
 @keyframes loosePetal {
   18% { opacity:.92 }
-  to { translate:var(--petal-x,40%) var(--petal-y,-240%); rotate:calc(var(--turn) + 88deg); opacity:0 }
+  to { translate:40% -240%; rotate:calc(var(--turn) + 88deg); opacity:0 }
 }
 @media (prefers-reduced-motion:reduce) { #petalTrail span.open { animation:none } }
 
@@ -484,7 +484,7 @@ body.reading .world { display:grid; flex:1; min-height:220px; grid-template-colu
 #friend.held::before,#friend.held::after { opacity:0 }
 #friend svg { transition:scale .3s }
 #friend:hover svg, #friend:focus-visible svg { scale:1.12 }
-@keyframes floatOnWater { 50% { translate:var(--sway-x,1%) var(--sway-y,-6%); rotate:4deg } }
+@keyframes floatOnWater { 50% { translate:1% -6%; rotate:4deg } }
 
 [data-beat=plan] #accessory { left:55%; top:33%; width:96% }
 
