@@ -160,6 +160,7 @@ function stage(next) {
   $('#echo').hidden = true
   turn = beat = null
   phase = next
+  tilePNG = null
   delete body.dataset.ending
   body.dataset.phase = next
   body.classList.toggle('reading',onWater() && next!=='cover')
@@ -682,7 +683,16 @@ function swim() {
   place(start)
 }
 
-let printURL
+let printURL, tilePNG
+
+async function exportTile() {
+  await $('#tile').decode()
+  if (window.OffscreenCanvas?.prototype.convertToBlob) {
+    return drawTile(new OffscreenCanvas(1,1)).convertToBlob()
+  }
+  const print = drawTile(document.createElement('canvas'))
+  return new Promise(resolve=>print.toBlob(resolve))
+}
 
 async function inspect() {
   const tile = Studio.tile()
@@ -694,11 +704,10 @@ async function inspect() {
   dialog.scrollTop = 0
   const frame = $('#inspect .compare')
   try {
-    await $('#tile').decode()
-    const print = drawTile(document.createElement('canvas'))
-    const png = await new Promise(resolve=>print.toBlob(resolve))
+    const png = tilePNG || await exportTile()
     if (!dialog.open || !frame.isConnected) return
     printURL = URL.createObjectURL(png)
+    tilePNG = png
     link.href = printURL
     link.download = 'Midnight-'+(endings[result]?result:'spring')+'.png'
   } catch {
