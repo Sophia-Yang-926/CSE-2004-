@@ -1,0 +1,976 @@
+:root {
+  --sea:#19332e;
+  --coal:#122722;
+  --ivory:#fff7e6;
+  --gold:#ffcea8;
+  --paper:#f5ecda;
+  --rust:#8b3935;
+  --stream:#a1ddd1;
+}
+main {
+  background:#102a24;
+  position:relative;
+  overflow:clip;
+}
+.world::before {
+  background-position:50% 55%;
+  opacity:.48;
+  mix-blend-mode:normal;
+  filter:none;
+  transform:scale(1.19);
+}
+.world::after { background:linear-gradient(#0a201edd,transparent 34%,#12272236 62%,var(--coal)) }
+.wheel { box-shadow:0 7px 0 #776656, 0 11px 0 #483d31, 0 16px 26px #0c131da6 }
+.wheel::before,.wheel::after,.notch,.land > g circle[cx="500"],.hotspot span::before { display:none }
+.water,.current { filter:none; stroke-dasharray:45 3 18 2 90 4 }
+.water { opacity:.8 }
+.land { color:#fce1be }
+button.primary { background:var(--gold); color:#1f302d; border-radius:2px; box-shadow:none }
+.bench { background:transparent }
+#titleMenu { margin-top:-.6rem; pointer-events:auto; text-shadow:0 1px 6px #04201a; font-style:italic }
+
+#sound { color:var(--ivory) }
+.hotspot:disabled, #disc #clay:disabled { opacity:1; pointer-events:none }
+#fish .carp {
+  width:100%; height:100%;
+  min-height:0; stroke:none;
+  position:relative;
+  transform:rotate(-116deg);
+  filter:drop-shadow(4px 8px 4px #1424208f);
+  animation:drift 8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes drift { 0%,100% { translate:0 0 } 50% { translate:3% -4% } }
+.cover-title,.artist,.wakes,#source:empty { display:none }
+/* A pause on the pond. The current painting stays behind the lettering. */
+#leave {
+  width:min(95vw,44rem); max-height:96svh; text-align:center;
+  background:transparent; color:var(--ivory); box-shadow:none;
+  text-shadow:0 2px 16px #061e1b;
+}
+#leave::backdrop {
+  background:radial-gradient(ellipse at 50% 52%,#071e1aea 6%,#071e1aca 42%,#051b1869 99%);
+  backdrop-filter:blur(2.5px);
+}
+body:has(#leave[open]) main :is(.story,header,.bench,#echo,#flash,#riverLabels) { visibility:hidden }
+body:has(#leave[open]) .world * { animation-play-state:paused }
+.still-water { padding:1rem .75rem 2rem }
+.floating-bloom {
+  margin:0 auto; width:min(86%,55svh,27rem);
+  overflow:visible; color:#eedfb9;
+}
+.floating-bloom g { transform-origin:50% 74%; animation:spread 5s ease-in-out infinite }
+@keyframes spread { 50% { transform:scale(1.065,1.14); opacity:.66 } }
+.floating-bloom use:last-child {
+  transform-origin:50% 62%; animation:floatOnWater 6s ease-in-out infinite;
+}
+#leave-title {
+  margin-top:clamp(.35rem,2.3svh,1.6rem); color:var(--gold);
+  font-style:italic; font-size:clamp(2.5rem,5.8vw,4.35rem);
+}
+#leave p {
+  margin:.8em auto 1.65em; max-width:32ch; font-size:clamp(1.12rem,1.9vw,1.5rem);
+  text-wrap:balance; line-height:1.38;
+}
+#leave .decide {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.8rem,2.3vw,1.8rem);
+  max-width:22em; margin:auto; font-size:clamp(1rem,2vw,1.32rem);
+}
+#leave .decide button { color:var(--ivory); padding:.72em .32em; text-shadow:inherit }
+#leave #stay { color:#bfe7da }
+#leave #restart::before { transform:rotate(1.2deg) }
+#leave .decide button:is(:hover,:focus-visible) {
+  background:#fff6d817; color:var(--gold); outline:none;
+}
+#leave .decide button:focus-visible::before { border-width:2px; inset:-4px }
+@media (max-height:500px) {
+  .still-water { padding:.65rem .75rem }
+  .floating-bloom { width:min(42%,56svh) }
+  #leave-title { font-size:2rem; margin-top:.25rem }
+  #leave p { margin:.48em auto 1em; max-width:42ch; font-size:1rem }
+  #leave .decide { font-size:1rem }
+}
+
+/* The inspection stays in the pond. The same oval gestures frame both exits. */
+body:has(#proof[open]) main :is(.world,header,.story,.bench) { visibility:hidden }
+#proof {
+  --tile:min(53vw,62svh,660px);
+  width:min(100vw,88rem); max-width:100vw; max-height:100svh;
+  color:var(--ivory); background:none; box-shadow:none; text-align:center;
+  text-shadow:0 2px 10px #051d1b;
+}
+#proof::backdrop {
+  background:radial-gradient(ellipse at 50% 46%,#0b282327 14%,#061f1bb5 85%);
+  backdrop-filter:none;
+}
+.kiln-view { padding:.75rem 0 max(1rem,env(safe-area-inset-bottom)) }
+#proof-title {
+  color:var(--gold); font-style:italic; font-size:clamp(2.1rem,min(5.6vw,6.6svh),4.2rem);
+  margin:0 auto clamp(.9rem,2.6svh,2rem); outline:none;
+}
+.pool { position:relative; isolation:isolate; padding-bottom:calc(var(--tile)*.14) }
+.kiln-ripples {
+  position:absolute; color:#f0ddabbd; width:calc(var(--tile)*1.64); max-width:100%;
+  left:50%; bottom:0; transform:translateX(-50%); z-index:-1;
+}
+.kiln-ripples g { transform-origin:50% 60%; animation:spread 7s ease-in-out infinite }
+#proof .compare {
+  width:var(--tile); max-width:none; margin:0 auto;
+  box-shadow:0 3px 0 #927e66,0 6px 0 #4c4234,0 16px 30px #061d1999;
+}
+#proof .compare:has(input:focus-visible) { outline:1px solid var(--gold); outline-offset:8px }
+#proof .slider-line { background:#fff9e5; width:1.6px }
+#proof .slider-line::after {
+  top:50%; width:2.25rem; height:2.05rem; background:#122e29df; color:#fff5d8;
+  border:1.3px solid currentColor; border-radius:53% 48% 47% 56% / 51% 52% 46% 48%;
+  font:1.37rem/1 Georgia,serif; padding-bottom:.18rem;
+}
+#proof .legend {
+  position:absolute; inset:0 0 auto; height:var(--tile); pointer-events:none;
+  display:grid; grid-template-columns:1fr var(--tile) 1fr; align-items:center;
+  color:var(--ivory); margin:0 auto; font-size:clamp(1.12rem,2.2vw,1.88rem);
+  max-width:calc(var(--tile) + 31rem);
+}
+#proof .legend button { pointer-events:auto; justify-self:center; text-shadow:inherit; padding:0 .4em; position:relative }
+#proof .legend button:last-child { grid-column:3 }
+#proof .legend button:is(:hover,:focus-visible) { color:var(--gold); outline-color:var(--gold) }
+#proof .legend button::after {
+  content:""; width:72%; height:.32em; position:absolute; top:93%; left:13%;
+  border-top:1px solid currentColor; border-radius:50%; transform:rotate(-2deg); opacity:.7;
+}
+#proof .legend button:last-child::after { transform:rotate(2deg) }
+#proof .decide {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1em; width:min(91vw,22em);
+  margin:clamp(.55rem,1.65svh,1.6rem) auto .35rem; font-size:clamp(1rem,min(2.3vw,2.8svh),1.42rem);
+}
+#proof .decide :is(a,button) {
+  width:100%; display:grid; place-items:center; padding:.68em .14em; min-height:44px;
+  text-decoration:none; text-shadow:inherit;
+}
+#proof #saveTile { color:var(--gold) }
+#proof #saveTile::before { transform:rotate(1.5deg) }
+#proof #saveTile[aria-disabled] { opacity:.52; cursor:wait }
+#proof .decide :is(a,button):is(:hover,:focus-visible) {
+  background:#fff6d819; outline-color:var(--gold); color:#fff7dc;
+}
+#saveStatus:not(:empty) { margin-top:1em }
+@media (max-width:700px) and (min-height:501px), (max-aspect-ratio:4/5) {
+  #proof { --tile:min(83vw,55svh); padding-inline:0 }
+  #proof-title { margin-bottom:1.5rem }
+  #proof .legend { position:static; display:flex; justify-content:space-around; height:auto; width:95%; margin-top:calc(var(--tile)*.12) }
+  #proof .legend button::after { top:86% }
+  .pool { padding-bottom:0 }
+  .kiln-ripples { top:calc(var(--tile)*.92); bottom:auto }
+  #proof .decide { margin-top:1.65rem; gap:.85em }
+}
+@media (max-height:500px) {
+  #proof { --tile:min(47vw,max(115px,100svh - 8.7rem),61svh) }
+  #proof-title { font-size:1.6rem; margin-bottom:.5rem }
+  #proof .decide { margin-top:.25rem }
+  #proof .legend { font-size:1rem }
+  .kiln-view { padding:.5rem 0 .6rem }
+}
+
+/* The frame stays put as the slider reveals the registered photos. */
+.compare { --split:50%; isolation:isolate; overflow:hidden; border-radius:50% }
+.compare .after { position:absolute; inset:0 }
+.compare .before,.compare .after { overflow:hidden; border-radius:50% }
+.compare:focus-within { outline:none }
+.compare:has(input:focus-visible) { outline:2px solid var(--rust); outline-offset:5px }
+.compare input { appearance:none; -webkit-appearance:none; z-index:1; background:transparent }
+.compare input::-webkit-slider-runnable-track { height:100% }
+.compare input::-webkit-slider-thumb { -webkit-appearance:none; width:1px; height:100% }
+.compare input::-moz-range-thumb { width:1px; border:none; height:100% }
+.slider-line { pointer-events:none }
+.slider-line::after { top:min(75%, calc(50% + var(--split)), calc(150% - var(--split))); width:31px; height:31px; font-size:1.16rem }
+
+/* The pond extends behind the text as a single stage. */
+body:is([data-phase=cover],.reading) .world {
+  position:static;
+  isolation:auto;
+  padding:0;
+  overflow:visible;
+}
+body[data-phase=cover] .world::before {
+  opacity:1;
+  background-position:52% 51%;
+  transform:scale(1.19);
+}
+:is([data-phase=cover],.reading) .world::after {
+  background:linear-gradient(#061f1fc2,transparent 38%,#0a211fb0 76%,#0a201ef0),#0d252432;
+}
+:is([data-phase=cover],.reading) .map :is(.land,.thread) { display:none }
+:is([data-phase=cover],.reading) .wakes {
+  display:block;
+  position:absolute;
+  inset:0; width:100%; height:100%;
+  color:#fff0c999;
+  stroke-width:1.5;
+  pointer-events:none;
+}
+/* Title screen */
+[data-phase=cover] main {
+  min-height:100svh;
+  touch-action:pinch-zoom;
+  justify-content:center;
+  padding:10svh 0;
+}
+[data-phase=cover] .world { flex:none }
+[data-phase=cover] header { justify-content:flex-end; top:5.6svh }
+[data-phase=cover] .world::after {
+  background:linear-gradient(86deg,#091e1cd9 0%,#0a231fcc 24%,#0c292350 55%,#153a2f08 82%),
+    linear-gradient(#10272060,transparent 35%,#11231b3d 70%,#101e17b8);
+}
+[data-phase=cover] .map {
+  position:absolute; z-index:1; margin:0;
+  left:73%; top:48%;
+  width:min(58vw,93svh); min-width:0; height:auto;
+  aspect-ratio:1; transform:translate(-50%,-50%); transition:none;
+}
+
+[data-phase=cover] #fish { left:26%; top:23%; width:31%; height:62%; transform:none }
+[data-phase=cover] #fish .carp {
+  transform:rotate(31deg);
+  animation:glide 8s ease-in-out infinite;
+}
+@keyframes glide {
+  0%,100% { translate:1% -1%; rotate:0deg }
+  50% { translate:-4% 2%; rotate:2deg }
+}
+[data-phase=cover] .wakes { opacity:.63 }
+[data-phase=cover] .wakes path:first-child { display:none }
+[data-phase=cover] .garden { z-index:1 }
+[data-phase=cover] .garden > :not(.bud,.red) { display:none }
+[data-phase=cover] .garden .bud { width:min(18vw,30svh); left:auto; right:-1%; bottom:-6%; transform:rotate(15deg); filter:none }
+[data-phase=cover] .garden .red { width:min(13vw,25svh); right:10%; bottom:-7%; transform:rotate(22deg) }
+[data-phase=cover] .story {
+  display:flex; flex-direction:column;
+  align-items:flex-start; border:0;
+  padding:0; width:52vw;
+  margin:0 0 0 7.7vw;
+  gap:clamp(32px,6.45svh,94px);
+  text-shadow:1px 2px 25px #10201eb3;
+}
+[data-phase=cover] .lines { flex:none; width:100% }
+[data-phase=cover] :is(#speaker,#line) { display:none }
+[data-phase=cover] .cover-title {
+  display:block;
+  width:min(42vw,71svh);
+  margin:0;
+  color:#fff4db;
+  filter:drop-shadow(1px 3px 12px #0d271f90);
+}
+.cover-title svg { width:100%; height:auto; overflow:visible }
+[data-phase=cover] .artist {
+  display:block;
+  margin:1em 0 0 .48em;
+  max-width:min(87vw,34ch); text-wrap:balance; line-height:1.3;
+  color:#fff8e6ed;
+  font-size:clamp(1.05rem,1.56vw,2.3rem);
+  font-style:italic;
+  letter-spacing:.045em;
+}
+[data-phase=cover] #choices { min-width:0; max-width:none }
+[data-phase=cover] #choices button {
+  border:0;
+  width:clamp(142px,13.5vw,255px);
+  min-height:56px;
+  padding:0;
+  background:none;
+  box-shadow:none;
+  color:#fff6dd;
+  filter:drop-shadow(0 1px 8px #0d271fb3);
+}
+[data-phase=cover] #choices button svg { width:100%; height:auto; stroke:none; overflow:visible }
+[data-phase=cover] #choices button:hover { color:#ffd2ae; transform:translateY(-2px) }
+[data-phase=cover] #choices button:focus-visible { outline:1px solid var(--gold); outline-offset:6px }
+.start-swell { transform-origin:85% 52%; transition:transform .5s ease }
+[data-phase=cover] #choices button:is(:hover,:focus-visible) .start-swell { transform:translateX(6px) scale(1.2) }
+#pondLines {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+@media (max-width:760px), (max-aspect-ratio:4/5) {
+  [data-phase=cover] main { justify-content:flex-start; align-items:center; padding:0; min-height:max(100svh,520px) }
+  [data-phase=cover] .world::after { background:linear-gradient(#071f19e0, #11231d56 39%,#0f251c17 64%,#081915de) }
+  [data-phase=cover] .map { width:min(94vw,52svh); left:52%; top:54% }
+  [data-phase=cover] .story { margin:0; position:absolute; inset:0; padding:8svh 0 7svh; width:100%; align-items:center; justify-content:space-between; pointer-events:none }
+  [data-phase=cover] .lines { text-align:center }
+  [data-phase=cover] .cover-title { width:min(76vw,42svh); margin-inline:auto }
+  [data-phase=cover] .artist { margin:.72em auto 0; font-size:1rem }
+  [data-phase=cover] #choices { pointer-events:auto; align-items:center }
+  [data-phase=cover] header { top:1.45rem }
+  [data-phase=cover] .garden .bud { width:25vw; bottom:1% }
+  [data-phase=cover] .garden .red { right:auto; left:-7vw; top:auto; bottom:-2%; width:26vw }
+}
+@media (max-width:760px) and (orientation:landscape) {
+  [data-phase=cover] .story { align-items:start; padding:0 6vw; justify-content:center; gap:1.5rem }
+  [data-phase=cover] main { min-height:max(100svh,310px) }
+  [data-phase=cover] .map { width:min(49vw,79svh); left:73%; top:51% }
+  [data-phase=cover] .lines { text-align:left; width:fit-content }
+  [data-phase=cover] .cover-title { width:min(41vw,71svh); margin:0 }
+  [data-phase=cover] .garden .red { display:none }
+  [data-phase=cover] #choices { width:fit-content }
+}
+
+#blossoms {
+  position:absolute; width:64%; top:-12%; right:-2%; rotate:10deg;
+  filter:drop-shadow(1px 5px 6px #05180f55); pointer-events:none;
+  transform-origin:92% 81%; animation:sway 8s ease-in-out infinite;
+}
+@keyframes sway { 50% { transform:rotate(-2deg) } }
+[data-phase=cover] #blossoms { top:-14%; right:-5%; width:57%; transform:rotate(6deg) }
+[data-phase=cover] .wakes { translate:0 5% }
+[data-phase=cover] #fish { left:24%; top:24%; height:60% }
+#friend,#reflection {
+  position:absolute; z-index:4; min-height:0; aspect-ratio:1;
+  filter:drop-shadow(1px 5px 8px #0a181890);
+}
+#friend svg,#accessory svg,#petalTrail svg {
+  width:100%; height:100%; stroke:none; overflow:visible; pointer-events:none;
+}
+#accessory { display:block; position:absolute; left:49%; top:60%; width:62%; aspect-ratio:1; pointer-events:none; animation:pageIn .4s ease-out }
+#fish:has(#accessory:not(:empty)) .carp { animation:none }
+#accessory:empty { display:none }
+#accessory::before { display:none }
+#accessory svg { display:block; aspect-ratio:1; rotate:64deg; filter:drop-shadow(1px 2px 2px #58241354) }
+#reflection svg { width:100%; height:auto; color:var(--ivory); stroke-width:2; animation:beckon 2.2s ease-in-out infinite }
+@keyframes beckon { 50% { transform:scale(1.12); opacity:.64 } }
+#wake,#petalTrail { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none }
+#wake path { fill:none; stroke:none }
+#petalTrail span { position:absolute; translate:-50% -50%; rotate:var(--turn); width:5%; aspect-ratio:1; opacity:0 }
+#petalTrail span.open { animation:loosePetal 1.85s ease-out both }
+@keyframes loosePetal {
+  18% { opacity:.92 }
+  to { translate:40% -240%; rotate:calc(var(--turn) + 88deg); opacity:0 }
+}
+@media (prefers-reduced-motion:reduce) { #petalTrail span.open { animation:none } }
+
+
+/* The characters share one stage, with the reader's lines below them. */
+body:not(.reading,[data-phase=cover]) #pondLines,
+body:not([data-phase=dawn]) :is(#wake,#petalTrail),
+body:not([data-phase=cover],[data-phase=pond],[data-phase=blossoms],[data-phase=crossing]) #blossoms { display:none }
+body:not([data-phase=cover]) header {
+  top:clamp(22px,3.8svh,45px); font-size:clamp(1rem,1.35vw,1.4rem);
+  filter:drop-shadow(0 2px 4px #132822);
+}
+nav { font:inherit }
+body:not([data-phase=cover]) main {
+  min-height:max(100svh,515px); justify-content:space-between;
+}
+body:not([data-phase=cover]) .world::before,
+body:not([data-phase=cover]) .world::after { content:none }
+body:not([data-phase=cover]) main::before,
+body:not([data-phase=cover]) main::after {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-2;
+}
+body:not([data-phase=cover]) main::before {
+  background:url(art/pond-web.jpg) 52% 51%/cover;
+  transform:scale(1.19);
+}
+body:not([data-phase=cover]) main::after {
+  background:linear-gradient(180deg,#07251e91,transparent 29%,#08281e24 49%,#07261fc7 100%),
+    radial-gradient(ellipse 54% 35% at 50% 89%,#081e1be6 10%,#0a231e7a 62%,transparent 100%);
+}
+body:not([data-phase=cover]) .garden { z-index:-1; overflow:visible }
+body:not([data-phase=cover]) .garden > * { display:none }
+body:is([data-phase=paint],[data-phase=reveal],[data-phase=firing],[data-phase=dawn]) .garden :is(.red,.bud,.leaf,.sprig) { display:block }
+body:not([data-phase=cover]) .garden .red { right:-1.2%; width:min(15vw,23svh); top:auto; bottom:-4%; transform:rotate(-18deg) }
+body:not([data-phase=cover]) .garden .leaf { width:min(16vw,28svh); top:auto; bottom:1%; transform:rotate(23deg); opacity:.82 }
+body:not([data-phase=cover]) .garden .bud { width:min(16vw,26svh); left:-3%; bottom:-4% }
+body:not([data-phase=cover]) .garden .sprig { width:min(15vw,24svh); left:2.6%; bottom:1%; opacity:.86 }
+
+body:not([data-phase=cover]) .story {
+  flex:none; display:flex; position:relative; align-items:center; flex-direction:column;
+  min-height:0; width:min(92vw,1120px); margin:0 auto;
+  padding:1rem 0 max(5.9svh,2rem,env(safe-area-inset-bottom)); gap:clamp(16px,3svh,39px);
+  text-align:center; border:0; text-shadow:0 2px 10px #0d241f;
+}
+body:not([data-phase=cover]) .lines { flex:none; width:100% }
+body:not([data-phase=cover]) #speaker {
+  font-size:clamp(1.65rem, min(3vw,4.7svh),3.6rem); letter-spacing:-.025em;
+  font-style:italic; color:var(--gold); padding:0; margin-bottom:.32em;
+}
+body:not([data-phase=cover]) #line {
+  margin:auto; font-size:clamp(1.32rem,min(2.28vw,3.72svh),3.2rem);
+  line-height:1.25; text-wrap:balance; letter-spacing:-.015em;
+  max-width:49ch; color:var(--ivory); overflow-wrap:anywhere;
+}
+body:not([data-phase=cover]) #echo {
+  margin:1em auto 0; font-size:clamp(1.1rem,min(1.53vw,2.6svh),1.9rem);
+  font-style:italic; text-wrap:balance; color:#fee0bd;
+}
+body:not([data-phase=cover]) #choices {
+  flex-direction:row; flex-wrap:wrap; gap:.8em 1.2em;
+  max-width:100%; min-width:0; font-size:clamp(1.05rem,min(1.46vw,2.4svh),1.7rem);
+}
+#choices:empty,#speaker:empty,#line:empty { display:none }
+body:not([data-phase=cover]) #choices button, #conversation button, .decide :is(button,a) {
+  position:relative; isolation:isolate; padding:.74em 1.55em .77em;
+  font-size:inherit; font-style:italic; line-height:1.2; border:0;
+  border-radius:50% 48% 49% 47% / 55% 51% 50% 46%; background:transparent;
+  color:inherit; box-shadow:none; transition:background .3s,color .3s;
+}
+body:not([data-phase=cover]) #choices button::before, #conversation button::before,
+.decide :is(button,a)::before {
+  content:""; position:absolute; inset:-1px -2px; z-index:-1;
+  border:1.4px solid currentColor; border-radius:inherit;
+  transform:rotate(-1.6deg); transition:transform .42s;
+}
+body:not([data-phase=cover]) #choices button::after, .decide :is(button,a)::after {
+  content:""; position:absolute; z-index:-1; inset:1px 2px -3px -1px; opacity:.58;
+  border:1px solid transparent; border-bottom-color:currentColor;
+  border-left-color:currentColor; clip-path:inset(29% 16% 0 0);
+  border-radius:49% 45% 58% 42% / 53% 46% 55% 41%; transform:rotate(-2deg);
+}
+body:not([data-phase=cover]) #choices button:nth-child(2)::before { transform:rotate(1.3deg) }
+body:not([data-phase=cover]) #choices button.primary, #conversation #send {
+  background:var(--gold); color:#193128;
+}
+body:not([data-phase=cover]) #choices button.primary::before { border-color:var(--gold) }
+body:not([data-phase=cover]) #choices button:is(:hover,:focus-visible), #conversation button:hover {
+  background:var(--ivory); color:var(--sea);
+}
+body:not([data-phase=cover]) #choices button:hover::before { transform:rotate(1deg); border-color:var(--ivory) }
+
+#conversation { width:min(94%,680px); display:grid; gap:.65rem }
+.entry { display:flex; align-items:center; gap:1rem; font-size:1.12rem }
+#question {
+  flex:1; min-width:0; height:3rem; color:#122722; background:#fcf3df;
+  border:none; border-radius:23px 32px 27px 25px; padding:0 1.4rem;
+  cursor:text; font-family:inherit; user-select:text;
+}
+#source { font-size:.91rem; color:#ffeddb; margin-top:.15rem; text-wrap:balance }
+#source:not(:empty) { margin-top:-.35rem }
+
+body.reading .world { display:grid; flex:1; min-height:220px; grid-template-columns:1fr }
+.reading .map {
+  position:relative; margin:0; width:min(97vw,145svh); min-width:0;
+  height:100%; min-height:240px; aspect-ratio:auto; z-index:2; transition:none;
+  touch-action:manipulation; container-type:size;
+}
+
+.reading .wakes { left:1%; top:15%; width:85%; height:97%; opacity:.76; transform:rotate(-6deg) }
+.reading #fish {
+  z-index:3; left:46%; top:57%; height:min(49cqw,103cqh); width:auto;
+  aspect-ratio:430/925; translate:-50% -50%; rotate:var(--angle,-112deg);
+  transition:height 1s, left 1s, top 1s, rotate 1s;
+  overflow:visible; animation:swimming 5.8s ease-in-out infinite;
+}
+@keyframes swimming {
+  0%,100% { transform:translate(1%,3%) rotate(1deg) }
+  47% { transform:translate(4%,-4%) rotate(-3deg) }
+}
+.reading #fish .carp { transform:none; animation:none; overflow:visible }
+.reading #fish:enabled:hover .carp { filter:drop-shadow(0 0 10px #ffd4aaab) }
+.reading #fish:enabled:focus-visible { outline-offset:-1vw; border-radius:45% }
+.reading #blossoms { width:min(42cqw,86cqh); top:-20%; right:-1% }
+
+#friend {
+  width:min(16cqw,36cqh); left:65%; top:53%; touch-action:none; cursor:grab;
+  animation:floatOnWater 3.5s ease-in-out infinite;
+}
+#friend.held { animation-play-state:paused; cursor:grabbing; z-index:7 }
+#friend::before,#friend::after {
+  content:''; position:absolute; inset:68% -9% 0; border-radius:50%;
+  border:1px solid #fff9d9ba; transform:rotate(-8deg); pointer-events:none;
+}
+#friend::after { inset:70% -18% -8%; opacity:.65; border-top-color:transparent }
+#friend.held::before,#friend.held::after { opacity:0 }
+#friend svg { transition:scale .3s }
+#friend:hover svg, #friend:focus-visible svg { scale:1.12 }
+@keyframes floatOnWater { 50% { translate:1% -6%; rotate:4deg } }
+
+[data-beat=plan] #accessory { left:55%; top:33%; width:96% }
+
+body[data-plan=bridge]:is([data-phase=crossing],[data-phase=reveal],[data-phase=paint],[data-phase=firing]) main::before,
+body[data-phase=dawn][data-bank=bridge] main::before {
+  background-image:url(art/red-bridge.webp); background-position:48% 50%; transform:scale(1.34);
+}
+[data-phase=crossing][data-plan=bridge] #blossoms, [data-phase=dawn][data-bank=bridge] #blossoms { display:none }
+[data-phase=crossing] #fish { left:29%; top:65%; height:min(32cqw,62cqh); --angle:-100deg }
+[data-phase=crossing] #accessory { left:46%; top:32%; width:96% }
+[data-phase=crossing] .wakes { left:-19%; top:12%; opacity:.38 }
+#reflection { width:23%; left:45%; top:61%; aspect-ratio:3.2; min-height:56px; translate:0 -50% }
+#reflection:hover { filter:drop-shadow(0 0 8px #fffbad) }
+/* Pull back from the pond until the edge of the clay comes into view. */
+:is([data-phase=reveal],[data-phase=paint],[data-phase=firing],[data-phase=dawn]) .world {
+  position:relative; isolation:auto; flex:1 0 auto; padding:3.85rem 0 1rem;
+  min-height:0; overflow:visible;
+  --disc:min(60vw,60svh,max(240px,100svh - 18rem));
+}
+body:is([data-phase=reveal],[data-phase=paint],[data-phase=firing],[data-phase=dawn]) main::before {
+  opacity:.8; background-position:50% 48%; transform:scale(1.22);
+}
+body[data-phase=firing] main::after { background:radial-gradient(circle,#ffab425e,#541d0799 50%,#151518c9 88%) }
+:is([data-phase=reveal],[data-phase=paint],[data-phase=firing],[data-phase=dawn]) .map {
+  width:var(--disc); height:var(--disc); min-width:0; aspect-ratio:1; margin:0; transition:none;
+}
+:is([data-phase=reveal],[data-phase=paint],[data-phase=firing],[data-phase=dawn]) .wheel {
+  inset:0; width:100%; height:100%; transform:none;
+  box-shadow:0 2px 0 #b39877,0 6px 0 #735a47,0 10px 0 #473729,0 14px 37px #031611b3;
+}
+:is([data-phase=reveal],[data-phase=paint],[data-phase=firing],[data-phase=dawn]) .land {
+  width:253.807%; height:126.904%; left:-76.9035%; top:-13.452%; transform:none;
+  color:#f7e0ba; opacity:.91;
+}
+
+#riverLabels { display:none }
+@property --clay-edge {
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:0%;
+}
+:is([data-phase=crossing],[data-phase=reveal]) .wheel {
+  mask-image:radial-gradient(ellipse 51% 34% at 22% 44%,black calc(10% + var(--clay-edge)),transparent calc(85% + var(--clay-edge)));
+}
+[data-phase=crossing] .wheel {
+  inset:51% auto auto 49%; width:min(66cqw,148cqh); aspect-ratio:1;
+  transform:translateY(-50%); pointer-events:none; box-shadow:none; opacity:.8;
+  animation:develop .6s ease both;
+}
+[data-phase=reveal] .wheel { --clay-edge:240%; animation:clayEdge 1.35s ease-out both; z-index:2 }
+[data-phase=reveal] .land { animation:develop 1.45s ease-out }
+@keyframes clayEdge { from { --clay-edge:0%; opacity:.8; box-shadow:none } }
+[data-phase=reveal] .story { animation:explain 1.35s both }
+body:is([data-phase=reveal],[data-phase=dawn]) .story { gap:1.1rem; padding-bottom:max(3.8svh,1.5rem) }
+body:is([data-phase=reveal],[data-phase=dawn]) .world { --disc:min(60vw,55svh,max(200px,100svh - 21rem)) }
+@keyframes explain { 0%,42% { opacity:0 } 100% { opacity:1 } }
+[data-phase=reveal] #line { font-size:clamp(1.3rem,2vw,2.2rem) }
+[data-phase=reveal] #speaker { font-size:clamp(1.6rem,2.5vw,2.7rem) }
+[data-phase=reveal] header { z-index:5 }
+[data-phase=reveal] #disc .river-paint { display:none }
+[data-phase=paint] #spin {
+  display:none; font-size:.99rem; font-style:italic; text-shadow:0 1px 5px #052319; min-width:52px;
+}
+[data-phase=paint][data-water=wet] #spin { display:inline-flex; left:auto; top:auto; right:-3.4rem; bottom:.5rem; transform:none }
+
+[data-phase=paint] .world { padding:4.4rem 0 .95rem }
+#flash {
+  left:50%; bottom:1.1rem; transform:translateX(-50%); width:max-content; text-wrap:balance;
+  pointer-events:none; background:transparent; box-shadow:none; text-shadow:0 1px 5px #081410,0 0 12px #031813;
+}
+body[data-phase=paint] .story { display:contents }
+body[data-phase=paint] #flash { top:1.75rem; bottom:auto; max-width:45vw; font-size:1.1rem; }
+@media (max-width:760px) {
+  body[data-phase=paint] #flash { top:auto; bottom:-.22rem; max-width:94vw; font-size:1rem }
+}
+body[data-phase=paint] .lines {
+  order:1; width:94%; z-index:2; text-align:center; margin:0 auto .36rem;
+  text-shadow:0 1px 5px #041e18; pointer-events:none;
+}
+body[data-phase=paint] #speaker { margin:0; font-style:normal; font-size:clamp(1.4rem,2.1vw,2.5rem); color:var(--ivory) }
+body[data-phase=paint] #line { display:none }
+body[data-phase=paint] .bench {
+  order:2; width:min(96vw,1050px); margin:0 auto .6rem; padding:0; column-gap:1rem; row-gap:.2rem;
+  text-shadow:0 1px 4px #09281e,0 0 16px #0b261e;
+}
+body[data-phase=paint] #choices {
+  order:3; margin:0 auto max(3.5svh,1rem,env(safe-area-inset-bottom));
+  display:flex; min-height:max(52px,2.8em); align-items:center; z-index:2;
+}
+body[data-phase=paint] #choices button.primary { font-size:1.04em; padding:.56em 1.45em }
+body[data-phase=paint] #choices button.primary:disabled {
+  opacity:.78; background:transparent; color:#f6edd7; transform:none;
+}
+body[data-phase=paint] #choices button.primary:disabled::before { border-color:#f6edd79c }
+.bench .tools { width:auto; gap:.3rem }
+.bench .tools button, #undo, #turn {
+  font-size:clamp(1.02rem,1.25vw,1.38rem); min-height:42px; padding:.3rem .78rem;
+  border-radius:55% 48% 52% 45% / 48% 52% 51% 47%; font-style:italic;
+}
+#turn, #undo { color:#fff0d2; padding-inline:.52rem }
+#undo:disabled,#turn:disabled { opacity:.53 }
+#hint { font-style:italic; color:#ffdeb9; margin:0 auto; width:100%; max-width:100%;
+  font-size:clamp(1rem,1.31vw,1.4rem); text-align:center; text-wrap:balance }
+.bench .tools button[aria-pressed=true] { color:#ffdbb4; box-shadow:inset 0 0 0 1px #ffd8a6 }
+.bench .tools button:hover,#turn:hover,#undo:hover { color:#fff6ee; background:#fff1d214 }
+body[data-phase=paint]:not([data-water=wet]) .bench :is(.tools,.swatches),
+body[data-phase=paint] [data-tool=river] { display:none }
+body[data-phase=paint]:not([data-water=wet]) #hint { order:-1; margin-bottom:.2rem }
+body[data-phase=paint][data-water=pour] .bench { display:flex; visibility:hidden }
+body[data-phase=paint] #hint { min-height:1.35em; display:grid; align-items:center }
+body[data-phase=paint] .bench button { text-shadow:0 2px 7px #0e231b }
+body[data-phase=paint] .swatches button::before { border:1px solid #fffaea60 }
+body[data-phase=paint] .swatches button:nth-child(2n)::before { border-radius:62% 45% 39% 60% / 57% 46% 56% 39%; rotate:13deg }
+
+[data-phase=paint]:is([data-water=dry],[data-water=linked]) #riverLabels { display:block }
+#riverLabels { position:absolute; inset:0; pointer-events:none; text-shadow:0 1px 6px #0c1f14,0 2px 15px #09211d }
+#riverLabels span {
+  position:absolute; font-style:italic; color:#fff0d4; font-size:clamp(1.07rem,4cqw,1.68rem);
+  white-space:nowrap; text-align:center;
+}
+#riverLabels span:first-child { right:104%; top:42% }
+#riverLabels span:nth-child(2) { left:102%; top:2% }
+#riverLabels span:last-child { left:102%; bottom:1% }
+.drawing #riverLabels span:first-child { display:none }
+.pin ellipse { stroke:#fff2c9; stroke-width:1.7; fill:#163229e0 }
+.pin.upper path { stroke:#ff9273; stroke-width:2.7 }
+.pin.lower ellipse { fill:#183e34d6 }
+.pin.spring ellipse { stroke:#e0fbef; fill:#257785; stroke-width:2 }
+.pin.spring ellipse:first-child { transform-origin:center; animation:halo 2.1s infinite }
+@keyframes halo { 0% { scale:.85 } 90%,100% { scale:1.45; opacity:0 } }
+.pin.hit ellipse { fill:#195a53; stroke:#e3ffec }
+#tip { stroke:#32716f; fill:#fffbe2 }
+#drop { fill:#b2ffff; stroke:white; filter:drop-shadow(0 2px 5px #02312e) }
+
+
+[data-plan=bridge] .pin.upper:not(.hit) ellipse,
+[data-plan=orchard] .pin.lower:not(.hit) ellipse { stroke-width:3; stroke:#fff4c4 }
+@media (max-width:760px), (max-aspect-ratio:4/5) {
+  body:not([data-phase=cover]) main::after {
+    background:linear-gradient(180deg,#041e18ad,transparent 28%,#07261e33 52%,#09241ed9 81%,#09241ea8);
+  }
+  body:not([data-phase=cover]) header { top:1.35rem }
+  body:not([data-phase=cover]) .story {
+    width:94%; padding:.8rem 0 max(5svh,1.9rem,env(safe-area-inset-bottom)); gap:1.1rem;
+  }
+  body:not([data-phase=cover]) #speaker { font-size:clamp(1.6rem,6vw,2rem) }
+  body:not([data-phase=cover]) #line { width:96%; max-width:36ch; font-size:clamp(1.15rem,5.3vw,1.5rem); line-height:1.27 }
+  body:not([data-phase=cover]) #echo { width:90%; margin-top:.7em; font-size:1.05rem }
+  body:not([data-phase=cover]) #choices { font-size:1rem; gap:.75rem .65rem }
+  body:not([data-phase=cover]) #choices button, #conversation button { padding:.62em 1em; min-height:44px }
+  #conversation { width:100%; gap:.6rem }
+  .entry { font-size:1rem; gap:.5rem }
+  #question { height:2.85rem; padding:0 .95rem; width:0 }
+  #source { font-size:.86rem; margin:0 }
+  body.reading .world { padding-top:2.9rem }
+  .reading .map { min-height:180px }
+  .reading #fish { height:min(78cqw,107cqh); top:59% }
+  .reading #blossoms { width:min(60cqw,95cqh); top:-4%; right:-6% }
+
+
+
+  [data-phase=crossing] #fish { left:28%; top:60%; height:min(50cqw,65cqh) }
+  #reflection { left:52%; width:40%; top:57% }
+  :is([data-phase=paint],[data-phase=reveal],[data-phase=firing],[data-phase=dawn]) .world {
+    --disc:min(82vw,57svh,max(230px,100svh - 21rem)); padding:3.85rem 0 1.3rem;
+  }
+  body:is([data-phase=reveal],[data-phase=dawn]) .world { --disc:min(82vw,54svh,max(192px,100svh - 25.3rem)) }
+  body[data-phase=paint] .lines { margin-bottom:.5rem; min-height:1.6rem }
+  body[data-phase=paint] #speaker { font-size:clamp(1.18rem,5vw,1.5rem); text-wrap:balance }
+  body[data-phase=paint] .bench { column-gap:.6rem; row-gap:.3rem; margin-bottom:.48rem }
+  body[data-phase=paint] #choices { margin-bottom:max(3.5svh,1.2rem,env(safe-area-inset-bottom)); min-height:50px }
+  body[data-phase=paint] #hint { width:96%; font-size:1rem; min-height:2.5em }
+  body[data-phase=paint][data-water=wet] #spin { bottom:0; right:0; font-size:1.04rem }
+  body[data-phase=paint] .tools { width:100%; justify-content:center; gap:.48rem }
+  body[data-phase=paint] .swatches button { width:37px }
+  body[data-phase=paint] :is(#undo,#turn) { font-size:1rem; padding-inline:.36rem }
+  body[data-phase=paint][data-water] #riverLabels { display:none }
+  body:not([data-phase=cover]) .garden { opacity:.8 }
+  body:not([data-phase=cover]) .garden .bud { bottom:-1%; width:20vw }
+  body:not([data-phase=cover]) .garden .red { bottom:-1.2%; width:19vw }
+  body:not([data-phase=cover]) .garden :is(.sprig,.leaf) { width:19vw }
+  .decide { gap:.5rem }
+}
+@media (max-width:380px) {
+  body:not([data-phase=cover]) #choices { font-size:.96rem; gap:.6rem .5rem }
+  body:not([data-phase=cover]) #choices button, #conversation button { padding:.5em .78em }
+  body[data-phase=paint] #hint { font-size:.94rem; min-height:3.75em }
+  body[data-phase=paint] .bench { column-gap:.2rem }
+  body[data-phase=paint] .swatches button { width:34px }
+  .entry { gap:.4rem }
+  body[data-phase=paint] #speaker { font-size:1.08rem }
+  body:not([data-phase=cover]) #choices button { padding-inline:.69em }
+}
+@media (orientation:landscape) and (max-height:610px) {
+  body:not([data-phase=cover]) main { min-height:max(100svh,370px) }
+  body:not([data-phase=cover]) .story { gap:.7rem; padding:.5rem 0 1.1rem }
+  body.reading .world { padding:0; min-height:175px }
+  .reading .map { min-height:160px }
+  body:not([data-phase=cover]) #speaker { font-size:1.4rem }
+  body:not([data-phase=cover]) #line { font-size:1.14rem; max-width:48ch }
+  body:not([data-phase=cover]) #echo { margin-top:.55em; font-size:1rem }
+  body:not([data-phase=cover]) #choices { font-size:1rem; gap:.7rem }
+  body:not([data-phase=cover]) #choices button { padding:.55em .88em }
+  :is([data-phase=paint],[data-phase=reveal],[data-phase=firing],[data-phase=dawn]) .world { --disc:min(49vw,max(190px,100svh - 14.2rem)); padding:1.45rem 0 1rem; min-height:240px }
+  body:is([data-phase=reveal],[data-phase=dawn]) .world { --disc:min(49vw,max(150px,100svh - 16.2rem)); min-height:0 }
+  body[data-phase=paint] #hint { font-size:1rem; min-height:1.25em }
+  body[data-phase=paint] .bench { margin-bottom:.15rem; gap:.12rem .55rem }
+  body[data-phase=paint] .bench .tools { width:auto }
+  body[data-phase=paint] #choices { min-height:46px; margin-bottom:.7rem }
+  body[data-phase=paint] #choices button.primary { min-height:44px }
+}
+/* The clay stays in place as the heat moves across the drawing. */
+#rawTile { display:none }
+[data-phase=firing] #rawTile { display:block }
+[data-phase=firing][data-glaze=fired] #rawTile { animation:glazeSweep 1.75s cubic-bezier(.42,0,.28,1) both }
+@keyframes glazeSweep {
+  from { clip-path:circle(152% at 100% 100%) }
+  to { clip-path:circle(0 at 100% 100%) }
+}
+[data-phase=firing] #disc .embers {
+  background:linear-gradient(133deg,transparent 40%,#ff983bc4 47%,#ffefc7c4 50%,#ffb2629c 55%,transparent 60%);
+  width:300%; height:300%; left:-100%; top:-100%; animation:heat 1.9s .78s ease-in-out both;
+}
+@keyframes heat { from { translate:-28% -28% } to { translate:28% 28% } }
+[data-phase=firing] .map .wheel { animation:stoke 3.9s ease both }
+@keyframes stoke { 28%,50% { box-shadow:0 0 1.8cqw #ffd573ab,0 0 10cqw #ee7227b5 } }
+body[data-phase=firing] #speaker { margin:.4rem auto }
+body[data-phase=firing] .story { min-height:10rem; justify-content:center }
+[data-phase=dawn] #fish {
+  width:auto; height:32%; aspect-ratio:430/925; translate:-50% -50%; rotate:var(--angle);
+  transition:rotate .32s ease; z-index:4; overflow:visible;
+}
+[data-phase=dawn] #fish .carp { transform:none; animation:none; overflow:visible }
+[data-phase=dawn] #accessory { left:48%; top:32%; width:84% }
+[data-phase=dawn] #wake { z-index:1; border-radius:50%; overflow:hidden }
+[data-phase=dawn] #petalTrail { z-index:2 }
+[data-ending=stranded] #fish { left:5.5%; top:52.5%; --angle:-94deg }
+[data-ending=stranded] .carp { filter:saturate(.74) drop-shadow(3px 5px 4px #102d2899) }
+[data-phase=dawn] .map { transition:width .6s, height .6s }
+[data-phase=dawn] .story { animation:develop .9s both }
+body[data-phase=dawn] #speaker { font-size:clamp(1.5rem,3vw,2.7rem) }
+body[data-phase=dawn] #line { font-size:clamp(1.1rem,1.8vw,1.85rem) }
+
+
+@media (max-width:760px), (max-aspect-ratio:4/5) {
+  body[data-phase=paint] .lines { min-height:2.55rem; display:grid; align-items:center }
+  body[data-phase=paint] .bench { margin-bottom:.2rem }
+
+  body[data-phase=dawn] .world { --disc:min(82vw,55svh,max(207px,100svh - 22rem)) }
+}
+@media (prefers-reduced-motion:reduce) {
+  #rawTile, #disc .embers { display:none!important }
+}
+
+/* Dialogue is a spread: the characters speak on the left, the reader on the right. */
+.reader { display:contents }
+@keyframes pageIn { from { opacity:0; transform:translateY(5px) } }
+body[data-dialogue] main {
+  --spread:min(84vw,1480px);
+  --voice:clamp(1.28rem,min(2vw,3.18svh),2.35rem);
+  --name:clamp(1.8rem,min(2.9vw,4.7svh),3.3rem);
+  justify-content:center;
+}
+body[data-dialogue] .world {
+  flex:0 1 54svh; min-height:245px;
+}
+body[data-dialogue] .story {
+  display:grid; width:var(--spread); margin:0 auto; align-items:start;
+  grid-template-columns:minmax(0,44fr) minmax(0,51fr); gap:5%; text-align:left;
+  /* Balance the space above the swimming fish, including when a reply grows longer. */
+  padding:clamp(.55rem,1.9svh,1.7rem) 0 max(10svh,env(safe-area-inset-bottom));
+}
+body[data-dialogue] .lines { grid-column:1; min-width:0; align-self:start }
+body[data-dialogue] .reader {
+  grid-column:2; min-width:0; display:grid; grid-template-columns:minmax(0,1fr);
+  justify-items:end; text-align:right;
+}
+body[data-dialogue=listen] .reader { display:none }
+body[data-dialogue] #speaker, #you {
+  padding:0; font-style:italic; font-size:var(--name); line-height:1.12;
+  color:#ffcca3; margin:0 0 .24em; letter-spacing:-.025em;
+}
+#you { color:#cde8df }
+body[data-dialogue] #line, #said {
+  margin:0; max-width:36ch; width:100%; font-size:var(--voice);
+  line-height:1.29; text-wrap:pretty; overflow-wrap:anywhere;
+}
+#said { font-style:italic; font-size:calc(var(--voice) * .93); color:#e1f2e8; margin-bottom:.65em }
+body[data-dialogue] #choices {
+  justify-content:flex-end; align-items:center;
+  font-size:clamp(1.02rem,min(1.43vw,2.38svh),1.65rem);
+  gap:.65em .85em; width:100%; margin-top:.25em;
+}
+body[data-dialogue] #choices button { padding:.65em 1.35em }
+body[data-dialogue] #choices button:last-child:not(:first-child) { color:#cceae0 }
+body[data-dialogue] #choices button:is(:hover,:focus-visible) { color:var(--sea) }
+body[data-dialogue=listen] main { cursor:pointer }
+#advance {
+  display:flex; margin-top:.52em; color:#ffddbb; font-size:clamp(1rem,1.28vw,1.45rem);
+  font-style:italic; text-shadow:inherit;
+}
+#advance:hover { color:#fff; transform:translateX(3px) }
+@media (min-width:721px) and (aspect-ratio > 4/5) and (min-height:571px) {
+  /* Keep the speaker still when the prompt gives way to the replies. */
+  body[data-dialogue=listen] .lines { position:relative }
+  #advance { position:absolute; top:100%; left:0; margin-top:.35em }
+}
+body[data-dialogue=choose] #choices, #said, #conversation, #you, #echo { animation:pageIn .4s ease-out }
+body[data-dialogue] #conversation { width:100%; max-width:32rem; gap:.65rem }
+body[data-dialogue] .entry { justify-content:end; font-size:clamp(1rem,1.3vw,1.4rem) }
+body[data-dialogue] #question { width:100%; height:2.75em; font-size:clamp(1rem,1.35vw,1.35rem) }
+body[data-dialogue] #source { margin-top:.75rem; color:var(--gold) }
+
+body[data-dialogue] main::after {
+  background:linear-gradient(180deg,#061b1891,transparent 23%,#08271f1a 38%,#061f1bb5 59%,#07231ed9 78%,#071e19a1),
+    radial-gradient(ellipse 35% 39% at 30% 30%,#fff5ae22,transparent 56%,#05191477 104%);
+}
+body[data-dialogue=listen].reading main::before { filter:brightness(.8) }
+body[data-dialogue] main::before { transition:filter .65s }
+body.reading .map { width:min(99vw,1670px) }
+.reading .map .wakes { width:70%; left:-1%; top:7%; opacity:.53 }
+.reading .map #blossoms { opacity:.64; right:2%; top:-16%; width:min(41cqw,87cqh) }
+body.reading #fish {
+  left:30%; top:55%; height:min(39cqw,90cqh);
+  --angle:-107deg;
+}
+body[data-speaker=fish].reading #fish::before, body[data-speaker=blossom].reading #accessory:not(:empty)::before, #friend::after {
+  display:block; content:""; position:absolute; pointer-events:none;
+  inset:-22% -58%; z-index:-1; border:0; border-radius:50%;
+  background:radial-gradient(ellipse,#ffe1a388 3%,#fbe19942 42%,transparent 71%);
+}
+body[data-speaker=fish].reading #fish .carp {
+  filter:drop-shadow(0 0 12px #ffdb9770) drop-shadow(1px 4px 6px #0a1d1680) brightness(1.1);
+}
+body[data-dialogue=help] #fish { animation-play-state:paused }
+body[data-phase=pond] #friend {
+  top:44%; left:64%; width:min(14cqw,33cqh);
+  transition:filter .6s,opacity .5s; opacity:1;
+}
+body[data-phase=pond] #friend:disabled { pointer-events:none }
+body[data-phase=pond] #friend::after { inset:-48%; opacity:0; transition:opacity .6s }
+body[data-dialogue=help] #friend::after { opacity:1 }
+body[data-dialogue=help] #friend { filter:drop-shadow(0 0 12px #fff0a869) }
+body[data-phase=blossoms] #fish { top:58%; left:32%; --angle:-98deg }
+body[data-speaker=blossom].reading #accessory:not(:empty)::before { inset:-50%; background:radial-gradient(#ffebaf, #ffd98355 34%, transparent 68%) }
+body[data-speaker=blossom].reading .carp { filter:brightness(.74) }
+body[data-speaker=blossom].reading #accessory svg { filter:drop-shadow(0 0 9px #ffe6b8a8) brightness(1.13) }
+body[data-phase=crossing] #fish { height:min(32cqw,74cqh); left:29%; --angle:-100deg }
+body[data-phase=crossing] #reflection { left:53%; width:22%; top:51% }
+body.reading #echo {
+  position:absolute; z-index:4; pointer-events:none; margin:0; width:31%; left:70%; top:81%;
+  font-size:clamp(1rem,min(1.42vw,2.47svh),1.55rem); line-height:1.28; translate:-50% 0;
+  text-shadow:0 1px 4px #0a1914,0 2px 12px #122e24; text-align:center;
+}
+body[data-phase=crossing] #echo { left:64%; top:68% }
+body[data-phase=reveal] .world {
+  position:static; isolation:auto;
+  --disc:min(45vw,44svh); padding-block:4.1rem 1.4rem;
+}
+body[data-phase=reveal] .garden { opacity:.55 }
+body[data-phase=reveal] #fish {
+  left:-8%; top:52%; height:38%; width:auto; aspect-ratio:430/925;
+  translate:-50% -50%; rotate:-100deg; z-index:3; overflow:visible;
+}
+body[data-phase=reveal] #fish .carp { transform:none; overflow:visible; animation:none }
+body[data-phase=reveal] #accessory { left:46%; top:32%; width:96% }
+body[data-phase=reveal] #accessory svg { filter:drop-shadow(0 0 10px #ffdc9d) }
+
+@media (max-width:960px) {
+  body[data-dialogue] main { --spread:86vw }
+  body[data-dialogue] #choices button { padding-inline:1.1em }
+}
+@media (max-width:720px), (max-aspect-ratio:4/5) {
+  body[data-dialogue] main::after {
+    background:linear-gradient(#051d1999,transparent 22%,#06201a24 29%,#051c18c2 45%,#08251ec7 74%,#071e19a6);
+  }
+  body[data-dialogue] main { --voice:clamp(1.09rem,4.9vw,1.45rem); --name:clamp(1.4rem,6.3vw,2rem) }
+  body[data-dialogue] .world { flex-basis:45svh; min-height:193px; padding-top:2.8rem }
+  body[data-dialogue] .story {
+    width:88%; grid-template-columns:minmax(0,1fr); gap:1.35rem;
+    padding-top:1rem; padding-bottom:max(10svh,env(safe-area-inset-bottom));
+  }
+  body[data-dialogue] .reader { grid-column:1; justify-self:end; width:100% }
+  body[data-dialogue] #choices { font-size:1rem; gap:.7rem .65rem }
+  body[data-dialogue] #choices button { padding:.55em .94em }
+  body[data-dialogue] #line { max-width:33ch }
+  body[data-dialogue] #speaker, #you { margin-bottom:.18em }
+  body.reading #fish { left:31%; height:min(57cqw,85cqh); top:49% }
+  .reading .map #blossoms { width:51cqw; right:-5%; top:-23% }
+  body[data-phase=pond] #friend { left:66%; top:33%; width:min(26cqw,39cqh) }
+  body[data-phase=blossoms] #fish { left:42%; height:min(72cqw,95cqh) }
+  body[data-phase=crossing] #fish { height:min(49cqw,68cqh); left:27% }
+  body[data-phase=crossing] #reflection { left:55%; width:36%; top:43% }
+  body.reading #echo,body[data-phase=crossing] #echo { left:50%; width:85%; top:76%; font-size:1rem }
+  body[data-phase=reveal] .world { --disc:min(61vw,33svh); padding-block:3.4rem .4rem }
+  body[data-phase=reveal] .garden { opacity:.44 }
+  body[data-dialogue] .entry { gap:1.1rem }
+}
+@media (max-height:735px) and (orientation:portrait) {
+  body[data-dialogue] main::after {
+    background:linear-gradient(#051d1999,transparent 20%,#06201a42 27%,#051c18cb 39%,#08251ec7 74%,#071e19a6);
+  }
+  body[data-dialogue] .world { flex-basis:39svh; min-height:175px }
+  body[data-dialogue] .story { padding-top:.65rem; gap:.85rem }
+  body[data-dialogue] #choices button { padding-inline:.8rem }
+  body[data-phase=reveal] .world { --disc:min(58vw,28svh) }
+  body.reading #echo { top:74%; font-size:.94rem }
+}
+@media (max-height:570px) and (orientation:landscape) {
+  body[data-dialogue] main { --spread:88vw; --voice:1.08rem; --name:1.35rem }
+  body[data-dialogue] .world { flex-basis:47svh; min-height:152px; padding:0 }
+  body[data-dialogue] .story { width:var(--spread); grid-template-columns:minmax(0,44fr) minmax(0,52fr); gap:4%; padding:.5rem 0 5svh }
+  body[data-dialogue] .reader { grid-column:2 }
+  body[data-dialogue] #choices button { font-size:.96rem; padding:.42em .85em }
+  body[data-phase=reveal] .world { --disc:39svh; padding-block:1rem .1rem }
+  body.reading #echo,body[data-phase=crossing] #echo { top:71%; left:70%; width:45%; font-size:.96rem }
+}
+
+/* Three choices stay together. On phones each label may break inside its own oval. */
+body[data-dialogue=choose] #choices {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch; gap:clamp(.5rem,1vw,1.2rem); max-width:33em;
+}
+body[data-dialogue=choose] #choices button {
+  min-width:0; padding:.66em .62em; text-wrap:balance;
+}
+@media (max-width:600px) and (orientation:portrait) {
+  body[data-dialogue=choose] #choices { width:min(94vw,33em); margin-right:-3vw }
+  body[data-dialogue=choose] #choices button { font-size:clamp(.92rem,4vw,1rem); padding:.6em .42em }
+}
+@media (max-height:570px) and (orientation:landscape) and (max-width:740px) {
+  body[data-dialogue] main { min-height:100svh }
+  body[data-dialogue=choose] #choices { gap:.38rem }
+  body[data-dialogue=choose] #choices button { font-size:.92rem; padding:.5em .34em }
+}
+
+/* Only the tail breaks the surface until the painter touches the water. */
+body[data-beat=knock] .world { flex-basis:43svh; padding:0 }
+body[data-beat=knock] .map .wakes { left:12%; width:76%; opacity:.36 }
+body[data-beat=knock] .map #blossoms { opacity:.5; top:-25% }
+body[data-beat=knock] #fish {
+  left:50%; top:80%; height:min(85cqw,135cqh); rotate:-10deg;
+  transition:none; mask-image:linear-gradient(black 20%,#000e 30%,transparent 44%);
+}
+body[data-beat=hello][data-dialogue=listen] #fish .carp { animation:surface .95s ease-out }
+@keyframes surface {
+  0%,30% { mask:linear-gradient(black 20%,#000e 30%,transparent 44%) top/100% 100% no-repeat }
+  99% { mask:linear-gradient(black 20%,#000e 30%,transparent 44%) top/100% 500% no-repeat }
+}
+body[data-beat=knock] #reflection {
+  inset:57% auto auto 50%; width:min(77cqw,120cqh); translate:-50% -50%;
+  border-radius:50%; min-height:48px;
+}
+body[data-beat=knock] #reflection svg { stroke-width:.94; color:#ffe4c5 }
+body[data-beat=knock] .story {
+  display:block; text-align:center; padding-top:.65rem; padding-bottom:7svh;
+}
+body[data-beat=knock] #line {
+  width:min(100%,39ch); max-width:100%; margin:auto; text-wrap:balance;
+  line-height:1.38; font-size:clamp(1.22rem,min(2.28vw,3.6svh),2.3rem);
+}
+body[data-beat=knock] #advance {
+  position:static; margin:clamp(.6rem,2svh,1.6rem) auto 0;
+  font-size:clamp(1.08rem,1.6vw,1.5rem);
+}
+body[data-beat=knock] #advance:hover { transform:none }
+body[data-dialogue=meet] #friend {
+  cursor:pointer; animation:pageIn .5s ease-out,floatOnWater 4s .5s ease-in-out infinite;
+}
+body[data-beat=petal] #friend {
+  left:59%; top:32%; width:min(22cqw,45cqh);
+  filter:brightness(1.1) drop-shadow(0 0 12px #ffd791a3);
+}
+body[data-beat=petal] .map #blossoms { opacity:.34 }
+body[data-beat=petal] #friend::after, body[data-dialogue=meet] #friend::after { opacity:1 }
+body[data-beat=petal] #fish { filter:brightness(.79) }
+body[data-beat=petal] #echo { left:68%; top:84%; width:41% }
+@media (max-width:720px), (max-aspect-ratio:4/5) {
+  body[data-beat=knock] .map #blossoms { top:-14% }
+  body[data-beat=petal] #friend { left:60%; width:min(33cqw,42cqh); top:27% }
+  body[data-beat=petal] #echo { left:50%; top:74%; width:88% }
+}
+@media (max-height:570px) and (orientation:landscape) {
+  body[data-beat=knock] main { min-height:100svh }
+  body[data-beat=knock] .story { padding:.45rem 0 }
+  body[data-beat=knock] #line { font-size:1.05rem; width:min(100%,56ch) }
+  body[data-beat=knock] #advance { margin-top:.2rem }
+  body[data-beat=petal] #echo { width:47%; left:71%; top:75%; font-size:.94rem }
+}

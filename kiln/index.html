@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Kiln After Midnight · Sophia Yang</title>
+  <meta name="description" content="Help Fish reunite a fallen pear blossom with her sisters. Paint a river, fire the clay and watch your brushstrokes come to life in Sophia Yang’s interactive picture book.">
+  <link rel="icon" href="art/petal.svg">
+  <link rel="preload" href="art/pond-web.jpg" as="image">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="pond.css">
+  <script src="studio.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-phase="cover" data-bank="bridge">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden;pointer-events:none">
+  <defs>
+    <path id="pearCorolla" d="
+      M551 322 Q547 301 554 278 L554 266 Q561 251 572 240 L584 218 L585 226 L592 216 L592 226 L597 229 L604 224 L610 228
+      L615 198 L617 202 L622 192 L625 197 Q632 186 640 192 L659 198 Q679 204 686 233 L681 241 L695 245 L701 269 L709 275 L721 265 L734 265
+      Q739 251 754 262 L762 269 Q775 268 795 275 L801 282 L804 295 Q826 308 817 332 L814 323 L810 335 L806 312 L801 308
+      Q798 330 782 334 Q793 345 778 352 L764 357 Q756 374 731 391 L739 400 L752 404 L747 415 L755 414 L744 427 L726 438 L711 433
+      Q697 459 633 432 L616 417 L618 408 L611 409 L619 397 L613 390 L622 381 L611 375 L617 373 L598 360 L603 360 L581 345 L556 341 Z"/>
+    <path id="pearFilaments" d="
+      M611 232 L611 185 L609 167 Q622 177 627 166 Q632 157 616 143 L614 148 Q633 172 612 168 L599 156 L598 163 L606 171 L609 228 Z
+      M699 268 L704 225 L706 198 Q687 194 692 177 Q696 166 705 164 L711 165 L709 172 Q697 169 694 180 Q693 194 704 194 Q718 192 708 177 Q724 181 715 195 L708 200 L708 222 L711 274 Z"/>
+    <clipPath id="pearBloomOutline">
+      <use href="#pearCorolla"/>
+      <use href="#pearFilaments"/>
+    </clipPath>
+    <clipPath id="pearPetalOutline">
+      <path d="M543 604 Q538 591 538 579 L541 573 L535 561 Q533 535 526 519 L521 511 L517 514 L513 509 Q506 505 502 521 L491 536 L492 542 L487 547 L492 568 Q490 576 504 588 L514 590 L513 586 Q528 600 543 604Z"/>
+    </clipPath>
+    <clipPath id="pearBranchOutline">
+      <path d="M727 269 Q746 229 752 202 L767 167 Q823 124 881 86 L888 84 Q887 109 879 136 L881 134 L875 172 L878 166 Q877 225 861 276 L847 362 L832 421 Q800 417 788 384 L756 348 Z"/>
+      <path d="
+        M551 420 Q536 407 526 376 L509 339 L506 309 Q515 299 531 311 Q560 317 562 360 L582 361 L580 404 Q598 422 620 434 L664 442 L694 449 L682 466 L688 490 L675 520 L664 534 L648 522 L636 526 L611 518 L593 521 L568 503 L570 551
+        Q602 573 609 633 L615 643 L637 643 L657 621 L645 599 L664 590 L695 603 L736 594 L746 599 Q778 622 787 653 L781 675 L776 671 L777 681 Q772 700 721 686 L730 710 L723 724 L705 722 L669 699 L640 724 L610 742 L588 736 L575 868
+        L598 883 L609 896 L607 921 Q654 926 655 943 Q656 961 633 973 L628 1002 L644 1024 L601 1048 L549 1102 L550 1172 L663 1244 L719 1313 L717 1292 Q736 1255 756 1289 L753 1298 L761 1314 L756 1333 L745 1354 L748 1374 L762 1398 L704 1399 L702 1376 L663 1348 L638 1318 L621 1270
+        L597 1304 L556 1320 L523 1305 L510 1278 L440 1264 Q417 1257 431 1217 L411 1227 L388 1222 L373 1226 L361 1180 L337 1158 L312 1143 L307 1113 Q316 1097 363 1116 L384 1100 L410 1091 L406 1127 L450 1182 L469 1144 L465 1090 L441 1080 L440 1061 L495 1058
+        L523 1068 L548 1035 L550 978 L521 958 L500 927 L490 875 L504 857 L491 802 L534 849 L537 810 L542 786 L518 744 L500 694 L501 625 L532 588 L509 554 L534 544 L545 525 L534 479 Z"/>
+      <path d="
+        M534 398 L518 397 L494 368 L466 387 L457 420 L442 422 L429 458 L412 472 L368 480 L347 469 L336 453 L321 443 L317 422 L332 402 L365 394 L335 377 L344 376 L327 349 L345 343 L315 317 L346 320 L345 304 L363 312 L355 269 L379 294 L398 287 L397 269 L419 279 L445 276 L455 288 L485 323 L501 329 L498 311 L506 304 L521 329 Z
+        M490 284 L477 265 L452 263 L431 244 L435 238 L391 233 L397 227 L383 219 L389 217 L377 209 L397 201 L386 199 Q404 180 433 187 L451 193 L450 188 L485 203 L496 222 Q510 232 517 268 L512 264 L512 282 L505 279 L507 290Z"/>
+      <path d="
+        M539 459 L547 426 L572 413 L587 421 L582 454 L555 505 L538 509 L519 484 L538 541 L555 571 L541 587 L546 628 L537 646 L521 665 L529 684 L511 706 L525 754 L520 752 L528 783 L497 798 L475 792 L461 809 L439 801 L429 777 L406 770 L389 778 L362 765 L349 753 L366 756 L377 747 L359 737 L348 722 L345 673 L371 647 L337 652 L318 638 L325 633 L316 627 L340 613 L330 594 L354 591 L336 576 L330 541 L351 529 L358 514 L396 510 L434 488 L439 456 L466 439 L483 440 L509 491 L524 495 Z"/>
+      <path d="
+        M395 909 Q376 890 399 879 L421 872 L431 873 L427 865 L450 859 L483 876 L514 884 L519 903 L504 908 L521 915 L515 915 L528 931 L500 933 L521 961 L528 981 L511 998 L478 1042 L462 1039 L444 1062 L415 1057 L397 1035 L374 1037 Q345 1030 346 998 L352 975 L372 962 L352 954 L359 949 L346 949 L356 933 L383 922 L352 911 L347 906 L378 909 L423 923 L449 937 L417 915 Z
+        M528 1053 L555 1033 L567 1015 L597 1002 L628 1007 L650 1003 L685 1013 L666 1014 L708 1026 L734 1054 L725 1052 L744 1077 L736 1072 L741 1106 L736 1099 L727 1104 L719 1094 L706 1117 L713 1169 L705 1187 L681 1200 L679 1220 L645 1244 L614 1238 L591 1227 L575 1243 L551 1234 L527 1206 L520 1157 L510 1086 L523 1064 L545 1059 Z"/>
+      <use href="#pearCorolla"/>
+      <use href="#pearFilaments"/>
+    </clipPath>
+    <symbol id="pearBloom" viewBox="532 134 320 320">
+      <image href="art/pear-o.jpg" width="1125" height="1500" clip-path="url(#pearBloomOutline)"/>
+    </symbol>
+    <symbol id="pearPetal" viewBox="483 505 64 102">
+      <image href="art/pear-o.jpg" width="1125" height="1500" clip-path="url(#pearPetalOutline)"/>
+    </symbol>
+    <symbol id="pearBranch" viewBox="340 -550 1165 1235">
+      <image href="art/pear-o.jpg" width="1125" height="1500" clip-path="url(#pearBranchOutline)" transform="rotate(-42)"/>
+    </symbol>
+  </defs>
+</svg>
+
+  <main>
+    <div class="garden" aria-hidden="true">
+      <img class="sprig" src="art/sprig.svg" alt="">
+      <img class="leaf" src="art/leaf.svg" alt="">
+      <img class="bud" src="art/blossom.webp" alt="">
+      <svg class="lilies red" viewBox="175 285 790 790" aria-hidden="true"><defs><clipPath id="red"><path d="M223 1034C192 1000 194 953 221 901C243 857 264 818 302 790L369 764C310 723 280 666 261 603C313 630 343 650 402 685C347 618 317 594 331 556C382 552 432 581 490 644C472 555 493 484 520 438L600 414C618 497 621 569 629 635C708 471 817 355 927 316C915 384 861 447 827 497C788 578 741 647 686 705C749 672 795 677 833 708C882 756 887 825 857 877C815 889 793 810 789 787C745 751 699 785 653 817C606 852 581 878 545 932C523 982 504 1022 478 1035C445 988 436 943 449 902C386 914 340 919 296 965C260 1006 245 1037 223 1034Z"/></clipPath></defs><image href="art/lilies.jpg" width="1303" height="2400" clip-path="url(#red)"/></svg>
+      <svg class="lilies orange" viewBox="180 990 900 840" aria-hidden="true"><defs><clipPath id="orange"><path d="M230 1740C209 1700 213 1650 251 1573C270 1513 275 1490 294 1470C247 1406 232 1320 257 1267C275 1232 322 1210 366 1222C444 1232 470 1283 491 1316C460 1224 459 1135 475 1090C486 1056 518 1030 541 1024C517 1091 552 1120 579 1164C614 1214 617 1270 603 1320C734 1162 841 1103 965 1052C987 1066 980 1091 995 1117C1044 1180 1030 1270 960 1322C937 1371 908 1401 838 1422C756 1450 705 1462 651 1461C774 1462 842 1489 897 1551C943 1615 963 1670 992 1743C953 1775 931 1782 903 1768C828 1718 759 1676 718 1625C758 1744 705 1792 655 1770C587 1756 593 1696 568 1625C524 1638 510 1672 460 1668C428 1670 418 1620 413 1580C358 1647 308 1680 278 1718Z"/></clipPath></defs><image href="art/lilies.jpg" width="1303" height="2400" clip-path="url(#orange)"/></svg>
+      <img class="flower" src="art/petal.svg" alt="">
+    </div>
+    <section class="world" aria-label="Fish and Blossom’s pond">
+      <header>
+        <button id="titleMenu" aria-haspopup="dialog" aria-controls="leave">Start over</button>
+        <nav aria-label="Story tools">
+          <button id="references" aria-haspopup="dialog" aria-controls="drawer" hidden>Firing notes</button>
+          <button id="sound" aria-pressed="false" aria-label="Sound" title="Turn sound on">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9H6L12 4V20L6 15H2Z"/><path class="off" d="M16 9L22 15M16 15L22 9"/><path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>
+          </button>
+        </nav>
+      </header>
+      <div class="map">
+        <svg class="land" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1000 500" aria-hidden="true">
+            <defs>
+              <path id="mouth" d="M-880 339Q-635 255-390 312T-25 340Q38 280 94 297T185 309Q249 297 268 264L311 260"/>
+              <path id="bridgepath" d="M626 123Q675 83 728 118C788 162 820 144 857 116S965 113 1024 45Q1120-20 1330 65T1820 23"/>
+              <path id="treespath" d="M626 377Q699 432 757 386C805 347 849 371 879 388S989 373 988 311Q986 268 1028 259Q1103 239 1170 277T1830 298"/>
+
+            </defs>
+            <g fill="none" stroke="currentColor" stroke-width="1" opacity=".25">
+              <path d="M20 214C93 200 111 218 182 218S288 104 354 45M41 212Q29 213 11 221M-5 234C52 209 126 243 189 230S298 112 335 99M-6 253C58 224 114 261 186 240S261 174 291 170M64 249Q82 245 126 262M5 405C72 363 97 359 154 369S227 385 278 362Q328 359 336 426M16 421C107 386 131 397 190 404Q278 365 292 403T315 472M20 451C97 416 188 428 218 424Q289 406 271 502M-5 479Q89 437 174 448T230 520"/>
+              <path d="M614 25Q671 69 758 51T885 39M663 29Q742 31 815 8M693 171Q743 180 801 211T997 129M704 186Q794 248 873 224T1008 151M766 236Q844 278 982 183M704 330Q738 299 760 310M630 455Q689 498 768 444T890 446Q962 461 1008 392M702 491C768 474 766 436 859 465S989 460 1007 424"/>
+              <circle cx="500" cy="250" r="216"/>
+              <circle cx="500" cy="250" r="224" stroke-dasharray="1 6"/>
+              <circle cx="500" cy="250" r="208" stroke-dasharray="89 12"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <g stroke-width="16" opacity=".09"><use href="#mouth"/><use href="#bridgepath"/><use href="#treespath"/></g>
+              <g stroke-width="1.1" opacity=".55" stroke-dasharray="3 6"><use href="#bridgepath"/><use href="#treespath"/></g>
+              <g class="water"><use href="#mouth"/><use href="#bridgepath" class="up"/><use href="#treespath" class="down"/></g>
+              <g stroke-width="1.8" opacity=".7">
+                <path d="M-30 327Q22 276 70 278T158 293Q230 293 255 257L304 250M-5 347Q43 294 103 315T203 319Q246 306 278 277L308 273M54 321Q82 309 120 330M130 279Q193 302 237 259"/>
+
+                <path d="M732 95Q759 110 790 119M864 90Q893 73 925 78M681 421Q713 436 755 404M884 406Q939 428 973 380M778 355L759 365"/>
+              </g>
+              <g transform="translate(813 137) rotate(-15)" stroke-width="2" class="above" id="span">
+                <path d="M-65 6Q0-70 65 6L66 21L41 22Q1-35-41 22L-65 22Z" fill="var(--sea)"/>
+                <path d="M-75 1Q1-85 76 1M-73-3Q0-90 75-3M-67 5L-67-14M-48-9V-30M-26-21V-43M0-28V-50M26-20V-43M48-9V-30M67 7V-15M-57-1V-10M-36-15V-27M-12-29V-41M12-29V-41M35-13V-27M57-1V-10M-57 9V17M-49 6V13M55 7V17M45 6V11"/>
+                <path d="M-79 23H-37M36 23H82M-34 34h23m20 0h26m-42 6h28"/>
+              </g>
+              <g class="below" id="trees">
+                <use href="#pearBranch" x="760" y="205" width="200" height="200" stroke="none"/>
+              </g>
+            </g>
+        </svg>
+        <svg class="wakes" viewBox="0 0 720 720" fill="none" aria-hidden="true" focusable="false">
+            <g stroke="currentColor" stroke-linecap="round">
+              <path d="M12 386Q94 324 217 335C366 348 417 278 533 237Q626 196 741 230M46 382Q125 329 216 346C341 366 453 277 514 267M454 292Q652 190 713 253"/>
+              <path d="M128 571C-50 531 103 437 260 481C375 516 249 589 115 546C30 518 97 441 275 488M257 540C117 574 77 502 149 497M630 380q86 27 20 52m-24-39q34 10 20 20M40 573q71 54 260 10"/>
+              <path d="M499 127q153-26 129 49m-138-66q169-41 156 64m-34-3q-5-43-84-36M362 595c136-5 157-66 360-49M210 692Q332 607 487 585"/>
+            </g>
+          </svg>
+        <div class="wheel">
+          <div id="disc">
+            <div class="wash">
+              <img id="tile" src="art/painted-04.webp" alt="A round clay tile painted with hillside flowers" draggable="false">
+            </div>
+            <canvas id="paint" width="960" height="960" aria-hidden="true"></canvas>
+            <svg class="thread" viewBox="0 0 400 400" aria-hidden="true">
+              <path id="channel" d="M0 210Q114 190 150 171L232 160Q260 95 290 74L342 58"/>
+              <path class="current"/>
+              <g id="waypoints">
+                <path id="guide" fill="none"/>
+                <g class="pin spring" transform="translate(22 210)">
+                  <ellipse rx="20" ry="16"/><ellipse rx="14" ry="10"/>
+                </g>
+                <g class="pin upper" transform="translate(322 78)">
+                  <ellipse rx="28" ry="23"/>
+                  <path d="M-22 6Q-1-13 21 5M-22 10Q0-8 21 9M-21 2Q0-20 21 2M-15 2V-3M-8-1V-8M0-3V-10M8-1V-8M15 2V-3"/>
+                </g>
+                <g class="pin lower" transform="translate(322 322)">
+                  <ellipse rx="26" ry="24"/>
+                  <use href="#pearBloom" x="-23" y="-24" width="46" height="46" stroke="none"/>
+                </g>
+                <circle id="tip" r="7"/>
+              </g>
+              <circle id="drop" r="8"/>
+            </svg>
+            <button id="clay" aria-label="Examine the tile" disabled></button>
+            <span id="cursor" hidden></span>
+            <canvas id="rawTile" aria-hidden="true"></canvas>
+            <div class="embers" aria-hidden="true"></div>
+          </div>
+          <button id="spin" aria-label="Rotate the painting" title="Drag to rotate, or tap for a small turn">Turn</button>
+        </div>
+        <div id="riverLabels" aria-hidden="true">
+          <span>Start here</span><span>Red bridge</span><span>Pear tree</span>
+        </div>
+        <button id="fish" class="hotspot" aria-label="Fish">
+          <svg class="carp" viewBox="205 0 430 925" aria-hidden="true">
+            <defs>
+              <clipPath id="carp-outline">
+                <path d="M457 896C348 795 329 694 330 607Q328 516 359 463C314 496 239 454 244 414Q264 370 377 385Q396 330 386 263Q330 220 333 152C336 80 240 51 334 1Q449 29 456 129Q505 19 618 11Q598 100 533 166Q536 210 427 272Q412 318 455 378Q548 279 595 356Q615 410 558 498Q542 524 517 522C509 657 554 785 457 896Z"/>
+              </clipPath>
+            </defs>
+            <image href="art/fish-o.jpg" width="784" height="1500" clip-path="url(#carp-outline)"/>
+            <g fill="none" stroke="#ffe4cc" stroke-linecap="round" stroke-width="3.5">
+              <path d="M349 592Q329 427 403 339M397 309Q421 224 395 166M392 244Q315 159 322 44M423 258Q559 179 568 124M449 872Q382 807 375 747M350 476Q250 449 250 416"/>
+              <path d="M390 692Q434 671 492 712M408 641q21-15 36-4m11 11q19-13 31-5M411 587q13-10 24-2"/>
+              <circle cx="409" cy="799" r="8.5" fill="#142626"/><circle cx="411" cy="797" r="1.7" fill="#fff4cc"/>
+            </g>
+          </svg>
+          <span id="accessory" aria-hidden="true"></span>
+        </button>
+        <svg id="blossoms" aria-hidden="true" viewBox="0 0 100 100">
+          <use href="#pearBranch" width="100" height="100"/>
+        </svg>
+        <button id="friend" aria-label="Lift Blossom onto Fish" hidden>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pearBloom" width="100" height="100"/></svg>
+        </button>
+        <button id="reflection" aria-label="Touch the ripple" hidden>
+          <svg viewBox="0 0 200 64" aria-hidden="true">
+            <path d="M147 21C199 33 160 55 73 50S5 16 102 16M44 22C-32 39 70 67 155 50M60 37Q109 45 140 30Q141 23 93 26"/>
+          </svg>
+        </button>
+        <p id="echo" role="status" hidden></p>
+        <svg id="wake" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        <div id="petalTrail" aria-hidden="true"></div>
+      </div>
+      <div id="flash" role="status"></div>
+    </section>
+
+    <canvas id="pondLines" aria-hidden="true"></canvas>
+    <section class="bench" aria-label="Paint the tile" hidden>
+      <div class="tools" role="group" aria-label="Drawing tools">
+        <button data-tool="river" aria-pressed="true">River</button>
+        <button data-tool="brush" aria-pressed="false">Brush</button>
+        <button data-tool="flower" aria-pressed="false">Blossoms</button>
+        <button data-tool="erase" aria-pressed="false">Erase</button>
+      </div>
+      <div class="swatches" role="group" aria-label="Underglaze colors">
+        <button aria-label="Porcelain" data-color="#fff3cf" aria-pressed="true"></button>
+        <button aria-label="Persimmon" data-color="#f9754c" aria-pressed="false"></button>
+        <button aria-label="Cobalt" data-color="#143a83" aria-pressed="false"></button>
+        <button aria-label="Marigold" data-color="#ffca45" aria-pressed="false"></button>
+      </div>
+      <button id="undo">Undo</button>
+      <button id="turn">Redraw</button>
+      <p id="hint" aria-live="polite"></p>
+    </section>
+    <section class="story" aria-label="Story and choices">
+      <div class="lines" aria-live="polite" aria-atomic="true">
+        <h1 class="cover-title" aria-label="The Kiln After Midnight">
+          <svg viewBox="0 0 620 298" fill="currentColor" aria-hidden="true">
+            <defs>
+              <filter id="dryBrush" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency=".39 .55" numOctaves="3" seed="27" result="grain"/>
+                <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+            <g filter="url(#dryBrush)">
+              <g transform="translate(8 3) rotate(-1.6 285 78)">
+                <!-- The -->
+                <path d="M2 36C4 18 22 13 46 14Q108 21 134 9C139 6 141 10 137 15C124 31 95 28 76 28Q69 67 69 112C69 125 72 134 75 140C73 145 57 147 54 141C50 122 57 55 63 27C30 24 11 25 5 39Q0 43 2 36Z"/>
+                <path d="M104 136C109 96 111 37 119 16Q126 8 134 11Q132 16 129 28L121 107C129 86 143 62 160 62C178 62 164 107 166 124Q167 137 182 123Q185 120 184 126C177 144 152 149 151 128C149 112 161 74 153 76C142 76 122 113 117 140Q108 144 104 136Z"/>
+                <path fill-rule="evenodd" d="M201 110C195 148 229 131 245 112Q251 109 248 116C234 143 195 155 188 124C181 95 205 55 226 60C254 66 229 101 201 110ZM202 104C224 93 232 70 223 68C217 67 205 85 202 104Z"/>
+                <!-- Kiln -->
+                <path d="M301 19Q307 13 318 14Q321 17 318 28L311 86Q305 136 308 142Q304 146 293 143C287 137 299 57 301 19Z"/>
+                <path d="M364 18C369 12 390 9 388 17Q360 48 312 83L308 79C337 55 353 34 364 18Z"/>
+                <path d="M309 79C332 65 350 118 376 138Q389 148 408 142Q414 143 407 148C369 174 344 131 321 98L307 84Z"/>
+                <path d="M397 64Q412 53 412 66C407 87 397 130 407 129Q413 128 420 119C428 116 415 141 401 140C380 138 394 88 397 64ZM401 32C401 16 422 16 418 31C415 43 401 45 401 32Z"/>
+                <path d="M437 122Q434 84 449 11Q455 2 464 6Q460 23 456 46C454 69 440 149 467 121Q473 116 471 122C457 150 438 143 437 122Z"/>
+                <path d="M489 68Q495 57 503 62L496 106C512 70 529 53 541 59C558 67 525 150 565 122C573 118 561 138 545 139C514 141 543 69 531 73Q510 78 493 137Q486 144 478 137Z"/>
+                <path opacity=".65" d="M0 30Q9 4 66 12Q18 10 0 30M50 134L54 76L51 129ZM297 22L291 90L297 42ZM427 104L441 28L433 89Z"/>
+              </g>
+              <g fill="#ffd2ae" transform="translate(12 176) skewX(-8)">
+                <!-- After -->
+                <path d="M7 95C21 74 51 14 61 8Q69 4 69 12C65 42 68 75 76 91Q74 96 64 95C57 85 55 51 60 20L18 94Q11 99 7 95Z"/>
+                <path d="M3 68C5 60 33 53 82 55C89 56 86 59 81 59Q25 61 5 71Z"/>
+                <path d="M83 61C76 59 78 55 89 52C89 9 106 -6 118 2C127 8 116 26 113 20C117 5 111 5 107 10Q97 24 99 51L111 51Q116 54 111 56L99 58C99 82 101 118 83 119Q70 117 72 103C73 89 86 67 83 61ZM89 74Q72 108 82 112Q91 108 89 74Z" fill-rule="evenodd"/>
+                <path d="M120 43L124 24Q129 18 134 20L129 43L153 40C157 42 150 46 130 49C124 86 127 98 148 78C154 77 139 99 126 95Q113 92 120 50L109 51Q103 49 107 46Z"/>
+                <path fill-rule="evenodd" d="M155 74C153 96 171 88 186 72Q192 71 185 80C163 109 132 93 153 56C164 36 183 35 181 50C180 62 164 71 155 74ZM156 70C177 58 176 44 169 49Q160 54 156 70Z"/>
+                <path d="M190 46C193 40 201 39 201 46L198 64Q207 38 220 40Q229 43 222 52Q215 42 206 59Q198 73 196 92Q192 98 186 93Z"/>
+                <!-- Midnight -->
+                <path d="M239 94C246 76 256 28 258 12Q262 6 267 8Q271 31 287 66L317 9Q324 1 328 8Q324 71 332 90Q328 97 320 93C315 84 314 44 319 20L288 81Q284 86 280 81L263 25Q257 59 248 94Q241 99 239 94Z"/>
+                <path d="M343 45Q349 40 353 43C352 60 340 99 357 84Q362 80 361 85C353 100 338 99 338 83ZM344 23C345 12 359 12 356 22C354 31 343 31 344 23Z"/>
+                <path fill-rule="evenodd" d="M392 46L398 7Q403 0 408 3C406 21 393 86 401 87Q405 90 410 82Q416 83 407 92Q389 105 389 79C382 93 363 106 361 84C358 65 379 31 392 46ZM391 52C381 40 362 86 373 87C383 86 390 63 391 52Z"/>
+                <path d="M417 45Q421 41 427 44L423 71Q441 33 452 42C460 49 438 98 461 83Q467 83 459 91C434 110 448 61 445 52Q436 51 420 94Q415 98 412 94Z"/>
+                <path d="M468 46C472 42 477 41 477 45C475 60 465 99 481 83C487 80 479 103 467 95Q459 91 468 46ZM469 22C469 12 482 11 481 20C481 29 469 31 469 22Z"/>
+                <path fill-rule="evenodd" d="M515 46Q526 37 525 46L520 85L537 80L536 84L519 91C510 139 459 123 490 101L511 89L514 71C483 129 470 60 503 44Q509 41 515 46ZM514 53C508 37 485 80 496 85Q502 86 514 53ZM509 96C484 106 482 116 495 115Q505 113 509 96Z"/>
+                <path d="M536 94Q531 97 527 93L536 6Q541 1 546 5L538 68Q555 34 565 42C575 48 552 102 577 81Q583 81 576 90C548 113 561 55 559 53Q550 53 536 94Z"/>
+                <path d="M585 43L588 23Q595 17 598 21L594 42L616 40Q621 43 610 46L593 49C585 90 594 93 611 76Q619 74 610 85C594 101 575 101 584 50L573 51Q568 47 573 45Z"/>
+              </g>
+            </g>
+          </svg>
+        </h1>
+        <p class="artist">All paintings and ceramics are from Sophia Yang’s personal series.</p>
+        <h2 id="speaker"></h2>
+        <p id="line" aria-live="polite"></p>
+        <button id="advance" hidden>Click to reply</button>
+      </div>
+      <div class="reader">
+        <h2 id="you" hidden>You</h2>
+        <p id="said" hidden></p>
+        <div id="choices"><button class="primary">Begin</button></div>
+        <form id="conversation" hidden>
+          <input id="question" aria-label="Your reply" type="text" required maxlength="180" autocomplete="off" enterkeyhint="send">
+          <div class="entry">
+            <button id="cancelQuestion" type="button">Back</button>
+            <button id="send" type="submit">Send</button>
+          </div>
+        </form>
+        <span id="source" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <template id="start-lettering">
+    <svg viewBox="0 0 270 96" aria-hidden="true">
+      <g fill="currentColor" transform="translate(16 0) skewX(-7)">
+        <path fill-rule="evenodd" d="M8 24Q24 4 49 12C66 20 48 35 36 37C79 48 22 72 12 61L18 24Q22 20 25 23L20 58C46 58 62 36 26 40Q22 36 30 35C65 19 42 7 12 26Z"/>
+        <path fill-rule="evenodd" d="M62 50C62 65 76 56 84 49Q87 50 82 56C59 79 45 49 67 33C85 23 88 42 62 50ZM63 47C82 36 73 31 68 38Z"/>
+        <path fill-rule="evenodd" d="M105 34Q111 27 112 33L108 58L121 54L118 58L108 62C100 98 59 84 88 68L102 61L104 50C82 88 74 42 98 32ZM104 37C98 28 84 58 92 57Q98 56 104 37ZM101 66C70 80 94 86 101 66Z"/>
+        <path d="M121 34Q127 30 127 33C126 41 119 66 130 55C132 55 127 66 121 62Q115 60 121 34ZM121 20C121 13 130 14 129 19C128 26 121 26 121 20Z"/>
+        <path d="M136 33Q141 30 142 32L139 47Q152 26 158 32C162 39 146 72 179 46Q184 45 177 52C154 72 146 65 153 38Q146 39 137 62L132 62Z"/>
+      </g>
+      <g transform="translate(19 0)"><g class="start-swell" fill="none" stroke="#ffdbb2" stroke-linecap="round" stroke-width="2.1">
+        <path d="M183 57C199 59 227 55 225 49Q224 45 213 45M184 43Q191 39 211 40M194 64C239 68 251 48 233 43"/>
+        <path d="M210 20Q200 34 208 35Q216 34 210 20" fill="#ffdbb2" stroke="none"/>
+      </g></g>
+    </svg>
+  </template>
+  <dialog id="leave" aria-labelledby="leave-title" aria-describedby="leave-note">
+    <div class="still-water">
+      <svg viewBox="0 0 480 178" aria-hidden="true" class="floating-bloom">
+        <g fill="none" stroke="currentColor" stroke-linecap="round">
+          <path d="M142 108C51 120 113 152 239 151S426 115 322 109M175 113C103 139 340 145 313 118" stroke-width="1.9"/>
+          <path d="M270 101C363 93 447 115 414 136Q386 151 334 155M391 139Q437 111 346 105M195 156C108 158 42 136 68 118Q81 105 135 101" stroke-width="1.3"/>
+          <path d="M118 159Q178 176 312 164M81 109Q54 115 46 127M335 164Q374 163 406 152" stroke-width="1.5"/>
+        </g>
+        <use href="#pearPetal" x="132" y="80" width="21" height="32" transform="rotate(-58 142 96)"/>
+        <use href="#pearBloom" x="177" y="3" width="132" height="132"/>
+      </svg>
+      <h2 id="leave-title">Start over?</h2>
+      <p id="leave-note">Going back to the cover will clear your painting and replies.</p>
+      <div class="decide">
+        <button id="stay" autofocus>Stay here</button>
+        <button id="restart">Back to cover</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="paper">
+      <div class="paper-head">
+        <h2 id="drawer-title">Firing notes</h2>
+        <button class="close" aria-label="Close firing notes">×</button>
+      </div>
+      <section class="study" aria-labelledby="petals-title">
+        <div>
+          <h3 id="petals-title">Between the petals</h3>
+          <p>Look between the lily petals. The blue I painted there was pale enough to look like sky. After firing, it was almost black.</p>
+          <p>In the kiln, the glaze melts into a thin layer of glass. Some metal oxides dissolve in that melt. The oxygen available during firing can change their chemical state, shifting which colors of light they absorb.</p>
+          <p>To see how dark a blue might get, try one, two and three coats on a scrap of the same clay. Fire it the same way, then compare the cooled swatches before painting the next tile.</p>
+        </div>
+        <div id="lily-compare"></div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="proof" aria-labelledby="proof-title">
+    <div class="kiln-view">
+      <h2 id="proof-title" tabindex="-1" autofocus>Out of the kiln</h2>
+      <div class="pool">
+        <svg class="kiln-ripples" viewBox="0 0 720 106" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-linecap="round">
+            <path d="M214 15C99 19 55 43 136 60S447 88 566 66Q666 46 568 29M174 42C156 69 505 79 541 46" stroke-width="1.75"/>
+            <path d="M182 12C61 9 -4 52 116 69M600 22C728 41 598 80 486 79M68 29Q32 43 52 54M336 92Q190 89 167 78" stroke-width="1.35"/>
+            <path d="M137 71Q172 77 196 78M616 71Q700 54 652 31M543 80Q498 89 411 89" stroke-width="1.1"/>
+          </g>
+          <use href="#pearPetal" x="94" y="12" width="39" height="45" transform="rotate(-61 113 35)"/>
+          <use href="#pearPetal" x="551" y="40" width="28" height="35" transform="rotate(42 565 57)"/>
+        </svg>
+        <div id="inspect"></div>
+      </div>
+      <div class="decide">
+        <button class="close">Back to the pond</button>
+        <a id="saveTile" download aria-disabled="true">Save your tile</a>
+      </div>
+      <p id="saveStatus" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>
